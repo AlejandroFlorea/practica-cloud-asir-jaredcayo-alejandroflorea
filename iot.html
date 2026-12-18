@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulación IoT Distribuida</title>
+</head>
+<body>
+  <h3>Simulación IoT distribuida</h3>
+  <div id="salida"></div>
+  <canvas id="grafico" width="200" height="120" style="border: 1px solid #ccc;"></canvas>
+
+  <script>
+    // 1. Capa Mist: captura de datos brutos en el sensor
+    function leerSensor() { return 20 + Math.random() * 5; }
+    let lecturas = Array.from({length: 5}, leerSensor);
+
+    // 2. Capa Edge: procesamiento cercano al origen (cálculo de media)
+    let media = lecturas.reduce((a, b) => a + b, 0) / lecturas.length;
+
+    // 3. Capa Fog: agregación y almacenamiento intermedio
+    let fogData = { temperatura_media: media.toFixed(2) };
+    console.log("Fog almacena:", fogData);
+
+    // 4. Capa Cloud: visualización y explotación global
+    const ctx = document.getElementById('grafico').getContext('2d');
+    ctx.fillStyle = 'steelblue';
+    ctx.fillRect(50, 100 - Number(fogData.temperatura_media), 50, Number(fogData.temperatura_media));
+
+    document.getElementById('salida').innerHTML = `
+      <p>Lecturas Mist: ${lecturas.map(x => x.toFixed(2)).join(', ')}</p>
+      <p>Media Edge: ${media.toFixed(2)} °C</p>
+      <p>Dato Fog almacenado en consola.</p>
+      <p>Visualización Cloud completada.</p>
+    `;
+  </script>
+</body>
+</html>

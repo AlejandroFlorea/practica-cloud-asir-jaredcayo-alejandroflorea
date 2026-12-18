@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Integración Cloud (PaaS + API)</title>
+</head>
+<body>
+  <h2>Consulta de datos Cloud</h2>
+  <div id="resultado">Cargando temperatura...</div>
+
+  <script>
+    async function cargarDatos() {
+      const respuesta = await fetch("https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current_weather=true");
+      const datos = await respuesta.json();
+      document.getElementById("resultado").innerText =
+        "Temperatura actual en Madrid: " + datos.current_weather.temperature + " °C";
+    }
+    cargarDatos();
+  </script>
+</body>
+</html>
